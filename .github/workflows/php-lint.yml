@@ -21,3 +21,9 @@ jobs:
       - name: Check release package
         run: bash tests/check-package.sh
       - run: php tests/scheduled.php | grep -F "Scheduled fixture passed"
+      - name: Verify admin and scheduled email image URLs
+        run: |
+          for context in admin storefront; do
+            php tests/images.php "$context" /
+            php tests/images.php "$context" /223-dev/
+          done

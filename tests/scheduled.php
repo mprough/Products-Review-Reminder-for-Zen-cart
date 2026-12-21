@@ -28,7 +28,7 @@ $db=new class {
         $r->fields=$row; $r->EOF=!$row;return $r;
     }
 };
-$src=dirname(__DIR__).'/files/zc_plugins/ProductsReviewReminder/v2.0.23/catalog';
+$src=dirname(__DIR__).'/files/zc_plugins/ProductsReviewReminder/v2.0.24/catalog';
 $dir=sys_get_temp_dir().'/prr-'.bin2hex(random_bytes(6));
 mkdir($dir.'/includes/functions',0700,true);
 copy($src.'/reminder_worker.php',$dir.'/reminder_worker.php');

@@ -1,11 +1,11 @@
 # Products Review Reminder for Zen Cart
 
-**Download the install ZIP:** [ProductsReviewReminder-v2.0.23.zip](./dist/ProductsReviewReminder-v2.0.23.zip?raw=true). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
+**Download the install ZIP:** [ProductsReviewReminder-v2.0.24.zip](./dist/ProductsReviewReminder-v2.0.24.zip?raw=true). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
 
 Includes Zen Cart 2.0.2, 2.1.1 and 2.2.3. Use PHP 8.6 only on a compatible Zen Cart release.
 
 
-Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.23 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
+Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.24 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
 
 Manual sending is the default and needs no cron task or shop root file. An optional connector enables scheduled sending after an administrator starts a run. It requires a request every five minutes from cPanel or an external cron service.
 
@@ -56,7 +56,7 @@ Press Enter in any editable body-text field to create a line break in both HTML 
 3. Do not run the legacy `uninstall.sql`.
 4. Do not delete or empty the `addon_review_reminder_log` or `addon_review_reminder_optout` database tables.
 5. Copy the production ZIP's `catalog/zc_plugins` directory into the shop root. Install the separate connector only if choosing scheduled sending.
-6. Install version 2.0.23 through **Modules > Plugin Manager**.
+6. Install version 2.0.24 through **Modules > Plugin Manager**.
 7. Confirm the settings under **Configuration > Products Review Reminder** before sending a reminder.
 
 The installer reuses both existing database tables so previous send history and customer opt-outs remain effective. It recognizes the former configuration group, migrates supported waiting-period, date-window, and maximum-product settings, and replaces the legacy menu registrations. Existing MyISAM tables can remain MyISAM; new installations create the tables with InnoDB.
@@ -121,7 +121,7 @@ The actual table names include the shop's configured database prefix. Remove the
 
 - [Added features](docs/ADDED_FEATURES.md)
 - [Work completed on September 4, 2026](docs/WORK_COMPLETED_2026-09-04.md)
-- [2.0.23 release review](docs/RELEASE_2.0.23.md)
+- [2.0.24 release review](docs/RELEASE_2.0.24.md)
 - [Change history](CHANGELOG.md)
 - [Security policy](SECURITY.md)
 - [License](LICENSE)

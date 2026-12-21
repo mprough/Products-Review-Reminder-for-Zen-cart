@@ -1,5 +1,10 @@
 # Change history
 
+## 2.0.24 - 2026-12-21
+
+- Include the storefront directory in product image URLs for admin tests and manual reminders. Use the same image helper for scheduled emails.
+- Prefer configured HTTPS, encode file names by path segment and omit empty image links.
+
 ## 2.0.23 - 2026-12-21
 
 - Add Zen Cart 2.0.2, 2.1.1 and 2.2.3 metadata, PHP 8.6 checks and catalog/zc_plugins packaging.
