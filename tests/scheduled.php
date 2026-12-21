@@ -1,6 +1,7 @@
 <?php
 // Isolate the actual worker from the storefront, mail transport and database.
 define('IS_ADMIN_FLAG',false);
+define('CHARSET','UTF-8');
 define('DB_PREFIX','test_');
 foreach (['TABLE_CONFIGURATION','STORE_NAME','HTTP_SERVER','DIR_WS_CATALOG','DIR_WS_IMAGES','DIR_WS_TEMPLATES','TABLE_ORDERS','TABLE_ORDERS_STATUS_HISTORY','STORE_OWNER','STORE_OWNER_EMAIL_ADDRESS'] as $key) define($key,$key);
 $template_dir='test';
