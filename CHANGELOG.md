@@ -1,5 +1,10 @@
 # Change history
 
+## 2.0.23 - 2026-12-21
+
+- Add Zen Cart 2.0.2, 2.1.1 and 2.2.3 metadata, PHP 8.6 checks and catalog/zc_plugins packaging.
+- Use explicit utf8mb4_unicode_ci for new reminder tables. Test scheduled sending with a simulated order and mail transport. Existing tables are unchanged.
+
 ## 2.0.22
 
 - Package the encapsulated manual plugin separately from the fully optional scheduled connector.

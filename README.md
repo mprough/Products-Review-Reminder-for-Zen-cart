@@ -1,9 +1,11 @@
 # Products Review Reminder for Zen Cart
 
-**Download the install ZIP:** [ProductsReviewReminder-v2.0.22.zip](https://raw.githubusercontent.com/mprough/Products-Review-Reminder-for-Zen-cart/main/dist/ProductsReviewReminder-v2.0.22.zip). Extract it on your computer and follow the installation instructions below.
+**Download the install ZIP:** [ProductsReviewReminder-v2.0.23.zip](./dist/ProductsReviewReminder-v2.0.23.zip?raw=true). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
+
+Includes Zen Cart 2.0.2, 2.1.1 and 2.2.3. Use PHP 8.6 only on a compatible Zen Cart release.
 
 
-Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.22 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
+Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.23 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
 
 Manual sending is the default and needs no cron task or shop root file. An optional connector enables scheduled sending after an administrator starts a run. It requires a request every five minutes from cPanel or an external cron service.
 
@@ -27,12 +29,12 @@ Manual sending is the default and needs no cron task or shop root file. An optio
 ## Compatibility
 
 - Zen Cart 2.0.x, 2.1.x, and 2.2.x
-- PHP 8.0 through 8.5, within the PHP versions supported by the installed Zen Cart release
+- PHP 8.0 through 8.6, within the PHP versions supported by the installed Zen Cart release
 
 ## Installation
 
 1. Back up the shop files and database.
-2. Copy the production ZIP's `zc_plugins` directory into the shop root. The optional scheduled connector is distributed separately and is not needed for manual sending.
+2. Copy the production ZIP's `catalog/zc_plugins` directory into the shop root. The optional scheduled connector is in `optional-cron/` and is not needed for manual sending.
 3. In Zen Cart admin, open **Modules > Plugin Manager**.
 4. Install the newest **Products Review Reminder** version.
 5. Open **Configuration > Products Review Reminder** to choose eligibility rules and edit the reminder wording.
@@ -53,8 +55,8 @@ Press Enter in any editable body-text field to create a line break in both HTML 
 2. Manually remove the old loose plugin files.
 3. Do not run the legacy `uninstall.sql`.
 4. Do not delete or empty the `addon_review_reminder_log` or `addon_review_reminder_optout` database tables.
-5. Copy the production ZIP's `zc_plugins` directory into the shop root. Install the separate connector only if choosing scheduled sending.
-6. Install version 2.0.22 through **Modules > Plugin Manager**.
+5. Copy the production ZIP's `catalog/zc_plugins` directory into the shop root. Install the separate connector only if choosing scheduled sending.
+6. Install version 2.0.23 through **Modules > Plugin Manager**.
 7. Confirm the settings under **Configuration > Products Review Reminder** before sending a reminder.
 
 The installer reuses both existing database tables so previous send history and customer opt-outs remain effective. It recognizes the former configuration group, migrates supported waiting-period, date-window, and maximum-product settings, and replaces the legacy menu registrations. Existing MyISAM tables can remain MyISAM; new installations create the tables with InnoDB.
@@ -87,7 +89,7 @@ The test panel includes an HTML or Plain text format switch. It changes both the
 
 ## Scheduled sending
 
-This feature is fully optional. Manual sending and the encapsulated plugin work without cron. For scheduled sending, copy `products_review_reminder_worker.php` from the separate optional connector ZIP into the shop root. Open **Tools > Products Review Reminder** to copy either the private HTTPS GET URL for an external cron service or the cPanel curl command that calls the same HTTPS URL. Schedule one option every five minutes (`*/5 * * * *`). Keep the HTTPS URL confidential because it contains the access key. The stable entry point stays the same across plugin upgrades.
+This feature is fully optional. Manual sending and the encapsulated plugin work without cron. For scheduled sending, copy `products_review_reminder_worker.php` from `optional-cron/` into the shop root. Open **Tools > Products Review Reminder** to copy either the private HTTPS GET URL for an external cron service or the cPanel curl command that calls the same HTTPS URL. Schedule one option every five minutes (`*/5 * * * *`). Keep the HTTPS URL confidential because it contains the access key. The stable entry point stays the same across plugin upgrades.
 
 The cPanel command uses `curl` to call the private HTTPS URL. Do not use the older `PRR_STORE_URL=... php ...` command. The worker accepts only requests with the installed access key. The scheduled request runs every five minutes and sends one batch of up to 10 per invocation. Starting a run queues only orders eligible at that moment. New orders require another Start after the current run finishes. Stop prevents further batches, although a batch already underway may finish. The page shows the latest worker heartbeat and sent, pending, skipped, and failed counts. Start is enabled only when the worker has checked in within eleven minutes. If the heartbeat stops, inspect the cron task and server logs. A send failure or interrupted send pauses the run for investigation, so an uncertain delivery is never retried automatically. The existing manual Send selected action remains available.
 
@@ -119,7 +121,7 @@ The actual table names include the shop's configured database prefix. Remove the
 
 - [Added features](docs/ADDED_FEATURES.md)
 - [Work completed on September 4, 2026](docs/WORK_COMPLETED_2026-09-04.md)
-- [2.0.22 release review](docs/RELEASE_2.0.22.md)
+- [2.0.23 release review](docs/RELEASE_2.0.23.md)
 - [Change history](CHANGELOG.md)
 - [Security policy](SECURITY.md)
 - [License](LICENSE)
