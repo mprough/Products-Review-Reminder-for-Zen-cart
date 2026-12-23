@@ -1,11 +1,11 @@
 # Products Review Reminder for Zen Cart
 
-**Download the install ZIP:** [ProductsReviewReminder-v2.0.25.zip](https://www.zen-cart.com/plugins/products-review-reminder-vb2148). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
+**Download the install ZIP:** [ProductsReviewReminder-v2.0.26.zip](https://www.zen-cart.com/plugins/products-review-reminder-vb2148). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
 
 Includes Zen Cart 2.0.2, 2.1.1 and 2.2.3. Use PHP 8.6 only on a compatible Zen Cart release.
 
 
-Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.25 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
+Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.26 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
 
 Manual sending is the default and needs no cron task or shop root file. An optional connector enables scheduled sending after an administrator starts a run. It requires a request every five minutes from cPanel or an external cron service.
 
@@ -22,7 +22,7 @@ Manual sending is the default and needs no cron task or shop root file. An optio
 - Sends a test copy to the store owner without contacting the customer or recording the order.
 - Sends an optional live opt-out test to the store owner using a selected customer's signed link.
 - Checks that customer's opt-out status and restores the customer after testing.
-- Includes secure review links and a signed one-click opt-out link.
+- Links directly to each purchased product and asks for confirmation before stopping reminders.
 - Protects review and reminder-preference changes with the customer's Zen Cart session security token.
 - Installs through Zen Cart Plugin Manager without core-file changes.
 
@@ -56,7 +56,7 @@ Press Enter in any editable body-text field to create a line break in both HTML 
 3. Do not run the legacy `uninstall.sql`.
 4. Do not delete or empty the `addon_review_reminder_log` or `addon_review_reminder_optout` database tables.
 5. Copy the production ZIP's `catalog/zc_plugins` directory into the shop root. Install the separate connector only if choosing scheduled sending.
-6. Install version 2.0.25 through **Modules > Plugin Manager**.
+6. Install version 2.0.26 through **Modules > Plugin Manager**.
 7. Confirm the settings under **Configuration > Products Review Reminder** before sending a reminder.
 
 The installer reuses both existing database tables so previous send history and customer opt-outs remain effective. It recognizes the former configuration group, migrates supported waiting-period, date-window, and maximum-product settings, and replaces the legacy menu registrations. Existing MyISAM tables can remain MyISAM; new installations create the tables with InnoDB.
@@ -79,9 +79,19 @@ Open **Tools > Products Review Reminder**. In **Inspect an email**, enter any re
 
 Preview and test actions do not contact the customer or add a reminder-log record. They use the order's customer name and products so the result matches a real reminder closely. The test email includes a safe opt-out test link that confirms the page works without changing any customer preferences.
 
-For a complete opt-out test, choose an order for a customer record you can safely change and click **Send live opt-out test**. The message is sent only to the store owner, but its signed link represents the selected order's customer. Clicking the link adds that customer to the reminder opt-out table. Return to the same admin panel and click **Check customer status** to confirm the database change, then click **Restore customer opt-in** to remove only that customer's opt-out record.
+For a complete opt-out test, choose an order for a customer record you can safely change and click **Send live opt-out test**. The message is sent only to the store owner, but its signed link represents the selected order's customer. Open the link in a separate browser session and choose **Opt Out** to record the preference. Opening the link alone changes nothing. Return to the same admin panel and click **Check customer status** to confirm the database change, then click **Restore customer opt-in** to remove only that customer's opt-out record.
 
 The test panel includes an HTML or Plain text format switch. It changes both the on-page preview and the single test message sent to the store owner. A request-scoped email observer applies that choice only to this plugin's test message. The selected order customer's email preference applies only when a real reminder is sent to that customer.
+
+## Customer opt-outs
+
+A customer can follow a new reminder link and choose **Opt Out** without signing in. Opening the page, including by a mail scanner, does not change the preference. A customer signed into a different account must switch accounts or use a separate session. My Reviews also lets the customer turn reminders back on.
+
+Version 2.0.26 creates a private signing key at installation or upgrade. Keep it in the database backup. Routine upgrades retain it. Changes to the store email or database password do not invalidate new links. Older links require signing in to the matching account and confirming. If you uninstall and reinstall, the key changes. Customers can always use My Reviews to manage their preferences.
+
+## Translations
+
+Use the arrays in the plugin's admin and catalog `includes/languages/english/defaults/` folders as references. Put translated page files in your corresponding language directory using the same filenames. Menu translations belong in your admin language's `extra_definitions/` directory. Missing labels use English.
 
 ## Sending batches
 
@@ -125,8 +135,7 @@ The actual table names include the shop's configured database prefix. Remove the
 
 ## Documentation
 
-- [Added features](docs/ADDED_FEATURES.md)
-- [Work completed on September 4, 2026](docs/WORK_COMPLETED_2026-09-04.md)
+- [2.0.26 release notes](docs/RELEASE_2.0.26.md)
 - [2.0.25 release notes](docs/RELEASE_2.0.25.md)
 - [2.0.24 release review](docs/RELEASE_2.0.24.md)
 - [Change history](CHANGELOG.md)
@@ -135,7 +144,7 @@ The actual table names include the shop's configured database prefix. Remove the
 
 ## Support
 
-For free support and bug reports, use the [Products Review Reminder support thread, #199329](https://www.zen-cart.com/showthread.php?199329). Send security concerns privately as described in SECURITY.md. Installation, configuration, and customization are not included with free distribution.
+For free support and bug reports, use the [Products Review Reminder support thread, #199329](https://www.zen-cart.com/threads/199329). Send security concerns privately as described in SECURITY.md. Installation, configuration, and customization are not included with free distribution.
 
 See the [Zen Cart plugin listing](https://www.zen-cart.com/plugins/products-review-reminder-vb2148) and the [GitHub repository](https://github.com/mprough/Products-Review-Reminder-for-Zen-cart).
 

@@ -1,5 +1,14 @@
 # Change history
 
+## 2.0.26 - 2026-12-23
+
+- Load English text for missing page and menu translations while preserving translated labels.
+- Open the selected purchased product from reminder emails, including links sent by earlier versions.
+- Require a confirmation before opting out. Sign new links with an independent store key. Older links require sign-in to the matching account.
+- Exclude deleted products from manual and scheduled eligibility and recheck before sending.
+- Count Unicode characters for minimum review length and embed each rating-star image once per page.
+- Correct the forum and documentation links.
+
 ## 2.0.25 - 2026-12-22
 
 - Restore My Reviews, rating stars, written reviews and reminder preferences without customer-facing files in the shop root. Use the store's review approval setting and preserve existing comments when only the rating changes.
