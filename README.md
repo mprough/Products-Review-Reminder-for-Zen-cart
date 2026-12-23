@@ -1,11 +1,11 @@
 # Products Review Reminder for Zen Cart
 
-**Download the install ZIP:** [ProductsReviewReminder-v2.0.24.zip](./dist/ProductsReviewReminder-v2.0.24.zip?raw=true). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
+**Download the install ZIP:** [ProductsReviewReminder-v2.0.25.zip](https://www.zen-cart.com/plugins/products-review-reminder-vb2148). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
 
 Includes Zen Cart 2.0.2, 2.1.1 and 2.2.3. Use PHP 8.6 only on a compatible Zen Cart release.
 
 
-Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.24 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
+Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.25 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
 
 Manual sending is the default and needs no cron task or shop root file. An optional connector enables scheduled sending after an administrator starts a run. It requires a request every five minutes from cPanel or an external cron service.
 
@@ -56,7 +56,7 @@ Press Enter in any editable body-text field to create a line break in both HTML 
 3. Do not run the legacy `uninstall.sql`.
 4. Do not delete or empty the `addon_review_reminder_log` or `addon_review_reminder_optout` database tables.
 5. Copy the production ZIP's `catalog/zc_plugins` directory into the shop root. Install the separate connector only if choosing scheduled sending.
-6. Install version 2.0.24 through **Modules > Plugin Manager**.
+6. Install version 2.0.25 through **Modules > Plugin Manager**.
 7. Confirm the settings under **Configuration > Products Review Reminder** before sending a reminder.
 
 The installer reuses both existing database tables so previous send history and customer opt-outs remain effective. It recognizes the former configuration group, migrates supported waiting-period, date-window, and maximum-product settings, and replaces the legacy menu registrations. Existing MyISAM tables can remain MyISAM; new installations create the tables with InnoDB.
@@ -91,7 +91,13 @@ The test panel includes an HTML or Plain text format switch. It changes both the
 
 This feature is fully optional. Manual sending and the encapsulated plugin work without cron. For scheduled sending, copy `products_review_reminder_worker.php` from `optional-cron/` into the shop root. Open **Tools > Products Review Reminder** to copy either the private HTTPS GET URL for an external cron service or the cPanel curl command that calls the same HTTPS URL. Schedule one option every five minutes (`*/5 * * * *`). Keep the HTTPS URL confidential because it contains the access key. The stable entry point stays the same across plugin upgrades.
 
-The cPanel command uses `curl` to call the private HTTPS URL. Do not use the older `PRR_STORE_URL=... php ...` command. The worker accepts only requests with the installed access key. The scheduled request runs every five minutes and sends one batch of up to 10 per invocation. Starting a run queues only orders eligible at that moment. New orders require another Start after the current run finishes. Stop prevents further batches, although a batch already underway may finish. The page shows the latest worker heartbeat and sent, pending, skipped, and failed counts. Start is enabled only when the worker has checked in within eleven minutes. If the heartbeat stops, inspect the cron task and server logs. A send failure or interrupted send pauses the run for investigation, so an uncertain delivery is never retried automatically. The existing manual Send selected action remains available.
+The cPanel command uses `curl` to call the private HTTPS URL. Do not use the older `PRR_STORE_URL=... php ...` command. The worker accepts only requests with the installed access key. The scheduled request runs every five minutes and sends one batch of up to 10 per invocation. Starting a run queues only orders eligible at that moment. New orders require another Start after the current run finishes. Stop prevents further batches, although a batch already underway may finish. The page shows the latest worker heartbeat and sent, pending, skipped, and failed counts. Start is enabled only when the worker has checked in within eleven minutes. If the heartbeat stops, inspect the cron task and server logs. A send failure or interrupted send pauses the run for investigation, so an uncertain delivery is never retried automatically. Manual sending is blocked during an active run and while a delivery is unresolved.
+
+### Recover a paused run
+
+Check the mail service logs for each order shown in Tools > Products Review Reminder. Choose **Already delivered** only if delivery is confirmed. This records the contact and prevents another reminder. Choose **Not delivered - allow retry** only after confirming that the message did not go out. Neither choice sends email. If delivery is uncertain, leave it unresolved. After all decisions, choose **Start sending** to build a new list of eligible orders. For a paused run without uncertain orders, use **Stop sending** before restarting.
+
+Disabling the plugin prevents the worker from sending. Use Stop before disabling if you do not want an unfinished run to resume when re-enabled.
 
 Upgrading from 2.0.15 migrates the queue table in place. An active run is paused for delivery review during upgrade. The queue tables hold run state. The existing reminder log and customer opt-out tables are preserved during upgrades. Uninstall removes the queue tables but preserves the reminder log and opt-outs. If scheduled sending was enabled, remove its cron task and the optional shop root `products_review_reminder_worker.php` file when uninstalling.
 
@@ -121,6 +127,7 @@ The actual table names include the shop's configured database prefix. Remove the
 
 - [Added features](docs/ADDED_FEATURES.md)
 - [Work completed on September 4, 2026](docs/WORK_COMPLETED_2026-09-04.md)
+- [2.0.25 release notes](docs/RELEASE_2.0.25.md)
 - [2.0.24 release review](docs/RELEASE_2.0.24.md)
 - [Change history](CHANGELOG.md)
 - [Security policy](SECURITY.md)
@@ -128,7 +135,7 @@ The actual table names include the shop's configured database prefix. Remove the
 
 ## Support
 
-Report reproducible bugs through the [PRO-Webs helpdesk](https://prowebsinc.zohodesk.com/portal/en/newticket). Installation, configuration, and customization are not included with free distribution.
+For free support and bug reports, use the [Products Review Reminder support thread, #199329](https://www.zen-cart.com/showthread.php?199329). Send security concerns privately as described in SECURITY.md. Installation, configuration, and customization are not included with free distribution.
 
 See the [Zen Cart plugin listing](https://www.zen-cart.com/plugins/products-review-reminder-vb2148) and the [GitHub repository](https://github.com/mprough/Products-Review-Reminder-for-Zen-cart).
 

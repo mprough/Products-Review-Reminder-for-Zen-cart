@@ -1,5 +1,14 @@
 # Change history
 
+## 2.0.25 - 2026-12-22
+
+- Restore My Reviews, rating stars, written reviews and reminder preferences without customer-facing files in the shop root. Use the store's review approval setting and preserve existing comments when only the rating changes.
+- Pause after failed or interrupted sends. Review uncertain orders in admin before retrying. Respect Stop, Plugin Manager status and the installed version. Separate worker locks by database and table prefix.
+- Exclude fully reviewed orders before applying the batch limit and skip accounts set to receive no email.
+- Use the bundled HTML email template and display store names containing ampersands correctly.
+- Reject malformed tokens without conversion warnings. Use the store's local jQuery fallback and correct the My Reviews link for subfolders.
+
+
 ## 2.0.24 - 2026-12-21
 
 - Include the storefront directory in product image URLs for admin tests and manual reminders. Use the same image helper for scheduled emails.
