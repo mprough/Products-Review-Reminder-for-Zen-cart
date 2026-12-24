@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-version_root="$root/files/zc_plugins/ProductsReviewReminder/v2.0.26"
+version_root="$root/files/zc_plugins/ProductsReviewReminder/v2.0.27"
 
 test -f "$root/files/products_review_reminder_worker.php"
 test -f "$version_root/manifest.php"
@@ -48,18 +48,19 @@ done
 
 if command -v php >/dev/null 2>&1; then
     php "$root/tests/optout.php"
+    php "$root/tests/preferences.php"
     find "$root/files" -type f -name '*.php' -print0 | xargs -0 -n1 php -l
     fixture="$(mktemp -d)"
     trap 'if [[ -n "${server_pid:-}" ]]; then kill "$server_pid" 2>/dev/null || true; fi; rm -rf "$fixture"' EXIT
-    mkdir -p "$fixture/includes" "$fixture/zc_plugins/ProductsReviewReminder/v2.0.26/catalog"
+    mkdir -p "$fixture/includes" "$fixture/zc_plugins/ProductsReviewReminder/v2.0.27/catalog"
     cp "$root/files/products_review_reminder_worker.php" "$fixture/"
-    printf "<?php define('PLUGIN_PRODUCTS_REVIEW_REMINDER_VERSION', '2.0.26');\n" > "$fixture/includes/application_top.php"
-    printf '<?php echo "correct worker";\n' > "$fixture/zc_plugins/ProductsReviewReminder/v2.0.26/catalog/reminder_worker.php"
+    printf "<?php define('PLUGIN_PRODUCTS_REVIEW_REMINDER_VERSION', '2.0.27');\n" > "$fixture/includes/application_top.php"
+    printf '<?php echo "correct worker";\n' > "$fixture/zc_plugins/ProductsReviewReminder/v2.0.27/catalog/reminder_worker.php"
     test "$(php "$fixture/products_review_reminder_worker.php")" = 'correct worker'
     if command -v curl >/dev/null 2>&1; then
         cat > "$fixture/includes/application_top.php" <<'PHP'
 <?php
-define('PLUGIN_PRODUCTS_REVIEW_REMINDER_VERSION', '2.0.26');
+define('PLUGIN_PRODUCTS_REVIEW_REMINDER_VERSION', '2.0.27');
 define('TABLE_CONFIGURATION', 'configuration');
 class TestDb {
     public function Execute($sql) {
@@ -68,7 +69,7 @@ class TestDb {
 }
 $db = new TestDb();
 PHP
-        printf '<?php file_put_contents(__DIR__ . "/ran", "yes");\n' > "$fixture/zc_plugins/ProductsReviewReminder/v2.0.26/catalog/reminder_worker.php"
+        printf '<?php file_put_contents(__DIR__ . "/ran", "yes");\n' > "$fixture/zc_plugins/ProductsReviewReminder/v2.0.27/catalog/reminder_worker.php"
         port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
         php -S "127.0.0.1:$port" -t "$fixture" > "$fixture/server.log" 2>&1 &
         server_pid=$!
@@ -77,9 +78,9 @@ PHP
             sleep 0.1
         done
         test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/products_review_reminder_worker.php?token=invalid")" = '404'
-        test ! -e "$fixture/zc_plugins/ProductsReviewReminder/v2.0.26/catalog/ran"
+        test ! -e "$fixture/zc_plugins/ProductsReviewReminder/v2.0.27/catalog/ran"
         test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/products_review_reminder_worker.php?token=$(printf 'a%.0s' {1..48})")" = '204'
-        test -f "$fixture/zc_plugins/ProductsReviewReminder/v2.0.26/catalog/ran"
+        test -f "$fixture/zc_plugins/ProductsReviewReminder/v2.0.27/catalog/ran"
         kill "$server_pid"
         wait "$server_pid" 2>/dev/null || true
         server_pid=

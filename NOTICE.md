@@ -2,7 +2,7 @@
 
 Products Review Reminder for Zen Cart
 
-Original plugin by Will Vasconcelos.
+Original plugin by Will Vasconcelos. The Zen Cart Plugins Library credits carlwhat for a fix in version 1.0.4.
 
 Current maintenance, Plugin Manager conversion, compatibility work, testing features, and documentation:
 

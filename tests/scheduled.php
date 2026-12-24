@@ -19,7 +19,7 @@ $db=new class {
     public function Execute($sql) {
         $this->sql[]=$sql;
         $row=match(true) {
-            str_contains($sql,'FROM test_plugin_control')=>['status'=>1,'version'=>'v2.0.26'],
+            str_contains($sql,'FROM test_plugin_control')=>['status'=>1,'version'=>'v2.0.27'],
             str_contains($sql,'GET_LOCK')=>['acquired'=>1],
             str_contains($sql,'TIMESTAMPDIFF')=>['run_id'=>7,'state'=>'running','status_id'=>3,'seconds_until_due'=>0,'batch_limit'=>10,'cooloff_days'=>14,'window_days'=>30,'product_limit'=>0],
             str_contains($sql,'NOW() AS started_at')=>['started_at'=>'2026-12-21 06:00:00'],
@@ -31,13 +31,14 @@ $db=new class {
         $r->fields=$row; $r->EOF=!$row;return $r;
     }
 };
-$src=dirname(__DIR__).'/files/zc_plugins/ProductsReviewReminder/v2.0.26/catalog';
-$dir=sys_get_temp_dir().'/prr-'.bin2hex(random_bytes(6)).'/v2.0.26/catalog';
+$src=dirname(__DIR__).'/files/zc_plugins/ProductsReviewReminder/v2.0.27/catalog';
+$dir=sys_get_temp_dir().'/prr-'.bin2hex(random_bytes(6)).'/v2.0.27/catalog';
 mkdir($dir.'/includes/functions',0700,true);
 copy($src.'/reminder_worker.php',$dir.'/reminder_worker.php');
 copy($src.'/includes/functions/products_review_reminder_queue.php',$dir.'/includes/functions/products_review_reminder_queue.php');
 file_put_contents($dir.'/includes/functions/products_review_reminder_mail.php', <<<'STUB'
 <?php
+function prrSigningReady(){return true;}
 function prr_accepts_mail($id){return $id===44;}
 function prr_mail_template(){return "fixture";}
 function get_products_pending_review($id){return $id===123;}

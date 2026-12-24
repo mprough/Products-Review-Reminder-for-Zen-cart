@@ -1,11 +1,11 @@
 # Products Review Reminder for Zen Cart
 
-**Download the install ZIP:** [ProductsReviewReminder-v2.0.26.zip](https://www.zen-cart.com/plugins/products-review-reminder-vb2148). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
+**Download the install ZIP:** [ProductsReviewReminder-v2.0.27.zip](https://www.zen-cart.com/plugins/products-review-reminder-vb2148). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
 
 Includes Zen Cart 2.0.2, 2.1.1 and 2.2.3. Use PHP 8.6 only on a compatible Zen Cart release.
 
 
-Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.26 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
+Products Review Reminder helps a shop owner find eligible completed orders and send customers a request for honest product feedback. Version 2.0.27 is maintained by Melanie Prough of [PRO-Webs, Inc.](https://pro-webs.net/).
 
 Manual sending is the default and needs no cron task or shop root file. An optional connector enables scheduled sending after an administrator starts a run. It requires a request every five minutes from cPanel or an external cron service.
 
@@ -56,7 +56,7 @@ Press Enter in any editable body-text field to create a line break in both HTML 
 3. Do not run the legacy `uninstall.sql`.
 4. Do not delete or empty the `addon_review_reminder_log` or `addon_review_reminder_optout` database tables.
 5. Copy the production ZIP's `catalog/zc_plugins` directory into the shop root. Install the separate connector only if choosing scheduled sending.
-6. Install version 2.0.26 through **Modules > Plugin Manager**.
+6. Install version 2.0.27 through **Modules > Plugin Manager**.
 7. Confirm the settings under **Configuration > Products Review Reminder** before sending a reminder.
 
 The installer reuses both existing database tables so previous send history and customer opt-outs remain effective. It recognizes the former configuration group, migrates supported waiting-period, date-window, and maximum-product settings, and replaces the legacy menu registrations. Existing MyISAM tables can remain MyISAM; new installations create the tables with InnoDB.
@@ -85,9 +85,9 @@ The test panel includes an HTML or Plain text format switch. It changes both the
 
 ## Customer opt-outs
 
-A customer can follow a new reminder link and choose **Opt Out** without signing in. Opening the page, including by a mail scanner, does not change the preference. A customer signed into a different account must switch accounts or use a separate session. My Reviews also lets the customer turn reminders back on.
+A customer can follow a new reminder link and choose **Opt Out** without signing in. Opening the page, including by a mail scanner, does not change the preference. A customer signed into a different account must switch accounts or use a separate session. If a link is rejected, follow the My Reviews link and sign in to the correct account. Choose Opt out of product review reminders and confirm. Customers who have already opted out can sign up again there.
 
-Version 2.0.26 creates a private signing key at installation or upgrade. Keep it in the database backup. Routine upgrades retain it. Changes to the store email or database password do not invalidate new links. Older links require signing in to the matching account and confirming. If you uninstall and reinstall, the key changes. Customers can always use My Reviews to manage their preferences.
+Starting with 2.0.26, the plugin creates a private signing key at installation or upgrade. Keep it in the database backup. Routine upgrades retain it. Changes to the store email or database password do not invalidate new links. Older links require signing in to the matching account and confirming. If you uninstall and reinstall, the key changes. Customers can always use My Reviews to manage their preferences.
 
 ## Translations
 
@@ -128,6 +128,8 @@ The actual table names include the shop's configured database prefix. Remove the
 
 ## Troubleshooting
 
+- If the signing key is missing or invalid, restore PRR_OPTOUT_SIGNING_KEY from the store database backup before resuming sends. Never publish the key. Customers can still opt out through My Reviews.
+
 - If neither admin menu appears after installation, sign out of Zen Cart admin and sign back in. The plugin also repairs missing menu registrations during admin startup.
 - If a test message is plain text, confirm the format selected in the inspection panel. Real reminders continue to honor the recipient customer's Zen Cart email preference.
 - If an opt-out test link includes `test=1`, it is the safe routing test and cannot change a customer record. Use **Send live opt-out test** for the complete database test.
@@ -135,6 +137,7 @@ The actual table names include the shop's configured database prefix. Remove the
 
 ## Documentation
 
+- [2.0.27 release notes](docs/RELEASE_2.0.27.md)
 - [2.0.26 release notes](docs/RELEASE_2.0.26.md)
 - [2.0.25 release notes](docs/RELEASE_2.0.25.md)
 - [2.0.24 release review](docs/RELEASE_2.0.24.md)
